@@ -32,7 +32,7 @@
   /* fine paper fibre + large soft mottling, like the scanned poster */
   --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.15 .1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg) var(--fibre) 0 0/300px 300px;color:var(--ink);font:17px/1.75 var(--kr);overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .tex{background-color:var(--panel);background-image:var(--fibre),radial-gradient(120% 90% at 50% 40%,#ffffff1f,#0000 60%,#00000014);background-size:300px 300px,100% 100%}
 a{color:inherit}
@@ -42,24 +42,13 @@ svg.mark{fill:currentColor;display:block}
 
 /* progress + nav */
 #bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--inv-ink);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-nav{--ink:var(--inv-ink);position:fixed;top:0;left:0;right:0;z-index:50;background:var(--inv-bg);color:var(--ink)}
-nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 var(--lat);letter-spacing:-.04em}
-.brand svg{width:28px;height:28px;transition:transform .3s ease}
-.brand:hover svg,.brand:active svg{transform:scale(1.15)}
-nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
-nav ul a{display:block;padding:10px 12px;text-decoration:none;font-size:15px;font-weight:500;border-radius:99px;transition:background .25s}
-nav ul a:hover,nav ul a:focus-visible{background:var(--line)}
-.pill{margin-left:auto;font:700 14px/1 var(--lat);padding:11px 16px;border:1.5px solid var(--ink);border-radius:99px;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
-.pill:hover{background:var(--ink);color:var(--bg)}
-@media(max-width:820px){nav ul{display:none}.pill{margin-left:auto}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* hero */
-.hero{padding-top:88px}
-.poster{position:relative;aspect-ratio:16/9;max-height:calc(100vh - 330px);min-height:340px;width:100%;display:grid;place-items:center;overflow:hidden}
-@media(max-width:700px){.poster{aspect-ratio:4/5}}
-.poster .ink{cursor:pointer;height:80%;aspect-ratio:1320/1500;transform:rotate(var(--r,0deg));will-change:transform}
+.hero{height:100vh;height:100svh;min-height:520px;padding:clamp(16px,3vw,40px) 0}
+.hero>.wrap{height:100%;display:flex;flex-direction:column}
+.poster{position:relative;flex:1 1 auto;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}
+.poster .ink{cursor:pointer;height:min(80%,68vw);aspect-ratio:1320/1500;transform:rotate(var(--r,0deg));will-change:transform}
 .poster .ink svg{width:100%;height:100%}
 .poster .ink.intro svg{animation:ink 1.8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ink{0%{opacity:0;transform:scale(.6) rotate(-40deg);filter:blur(24px)}60%{opacity:1}100%{opacity:1;transform:none;filter:none}}
@@ -74,7 +63,7 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--line)}
 .title p{margin:12px 4px 0;font-size:clamp(15px,1.5vw,19px);font-weight:600}
 
 /* sections */
-section{padding:clamp(80px,12vw,160px) 0}
+section{padding:clamp(120px,16vw,220px) 0}
 .kick{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:10px}
 .kick::before{content:"";width:24px;height:1.5px;background:currentColor}
 h2{font:800 clamp(32px,4.6vw,52px)/1.18 var(--kr);letter-spacing:-.035em;margin:0 0 28px}
@@ -185,7 +174,6 @@ h2{font:800 clamp(32px,4.6vw,52px)/1.18 var(--kr);letter-spacing:-.035em;margin:
 .cta:hover{transform:translateY(-2px)}
 .cta svg{width:18px;height:18px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .cta:hover svg{transform:rotate(120deg)}
-button.pill{background:none;color:var(--ink);cursor:pointer}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 30px 80px #0006}
 dialog::backdrop{background:#0b0b0a99;backdrop-filter:blur(4px)}
 dialog[open]{animation:dlg .5s cubic-bezier(.2,.9,.2,1)}
@@ -243,11 +231,6 @@ footer address{font-style:normal;margin-top:2px;font-size:14px;color:var(--mute)
   </defs>
 </svg>
 <div id="bar"></div>
-<nav id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="코다 사회적협동조합 처음으로"><svg class="mark"><use href="#mk"/></svg>coda</a>
-  </div>
-</nav>
 
 <header class="hero" id="top">
   <div class="wrap">
@@ -470,7 +453,7 @@ const arrow=p=>{
 
 /* scroll-linked */
 const touch=matchMedia('(hover: none)').matches;
-const ink=$('#ink'),bar=$('#bar'),nav=$('#nav'),co=$$('#co span');
+const ink=$('#ink'),bar=$('#bar'),co=$$('#co span');
 let spin=0,hover=false,last=0,ticking=false;
 const staff=$('#staff'),tog=$('#together'),hero=$('.poster');
 const vis=new Set();
