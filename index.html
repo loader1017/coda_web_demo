@@ -521,9 +521,17 @@ const tick=()=>{
 };
 tick();setInterval(tick,1000);
 
-/* subscribe modal
-   ENDPOINT: 구독 서비스(스티비, 메일침프, 구글 폼 등) 주소를 넣으면 실제로 전송됩니다. */
-const ENDPOINT='';
+/* subscribe modal → EmailJS
+   EmailJS 대시보드의 값 세 개를 넣으면 구독 신청이 메일로 옵니다.
+   - serviceId: Email Services에서 연결한 메일 서비스 ID
+   - templateId: Email Templates에서 만든 템플릿 ID (변수: name, email, topics, sent_at)
+   - publicKey: Account > General의 Public Key (공개돼도 되는 값)
+   셋 중 하나라도 비어 있으면 실제 전송 없이 미리보기 안내만 보여줍니다. */
+const EMAILJS={serviceId:'',templateId:'',publicKey:''};
+const EMAILJS_SDK='https://cdn.jsdelivr.net/npm/@emailjs/browser@5.0.3/dist/email.min.js';
+let sdk;
+const loadSdk=()=>sdk||(sdk=new Promise((ok,no)=>{const s=document.createElement('script');s.src=EMAILJS_SDK;s.onload=()=>ok(window.emailjs);s.onerror=()=>{sdk=null;no(new Error('sdk'))};document.head.appendChild(s)}));
+const ready=()=>EMAILJS.serviceId&&EMAILJS.templateId&&EMAILJS.publicKey;
 const dlg=$('#sub'),form=$('#subF'),err=$('#sErr');
 const openSub=()=>{form.hidden=false;$('#subOk').hidden=true;err.textContent='';dlg.showModal();setTimeout(()=>$('#sMail').focus(),50)};
 $$('[data-sub]').forEach(b=>b.addEventListener('click',openSub));
@@ -536,11 +544,24 @@ form.addEventListener('submit',async e=>{
   if(!ok){err.textContent='이메일 주소를 확인해 주세요.';mail.focus();return}
   if(!$('#sAgree').checked){err.textContent='개인정보 수집·이용에 동의해 주세요.';return}
   err.textContent='';
-  const data={name:$('#sName').value.trim(),email:mail.value.trim(),topics:$$('[name=topic]:checked').map(i=>i.value)};
-  if(ENDPOINT){
-    try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0}
-    catch{err.textContent='전송에 실패했어요. 잠시 후 다시 시도해 주세요.';return}
-  }else{$('#okMsg').textContent='미리보기 화면이라 아직 실제로 전송되지는 않아요.'}
+  const data={
+    name:$('#sName').value.trim()||'(이름 없음)',
+    email:mail.value.trim(),
+    topics:$$('[name=topic]:checked').map(i=>i.nextElementSibling.textContent).join(', ')||'(선택 없음)',
+    sent_at:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})
+  };
+  const btn=form.querySelector('.send');
+  if(ready()){
+    btn.disabled=true;btn.lastChild.textContent='보내는 중…';
+    try{
+      const ejs=await loadSdk();
+      await ejs.send(EMAILJS.serviceId,EMAILJS.templateId,data,{publicKey:EMAILJS.publicKey,limitRate:{id:'coda-subscribe',throttle:10000}});
+      $('#okMsg').textContent='2027년 2월, 6층에서 만나요.';
+    }catch(x){
+      err.textContent=x&&x.status===429?'잠시 후 다시 시도해 주세요.':'전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+      return;
+    }finally{btn.disabled=false;btn.lastChild.textContent='구독하기'}
+  }else{$('#okMsg').textContent='아직 메일 연결 전이라 실제로 전송되지는 않아요.'}
   form.hidden=true;$('#subOk').hidden=false;form.reset();
 });
 if(location.hash==='#subscribe')openSub();
