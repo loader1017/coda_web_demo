@@ -351,20 +351,13 @@ footer address{font-style:normal;margin-top:2px;font-size:14px;color:var(--mute)
 <dialog id="sub" aria-labelledby="subT">
   <div class="dhead tex">
     <svg class="mark" aria-hidden="true"><use href="#mk"/></svg>
-    <div><h2 id="subT">코다의 첫 소식을 받아보세요</h2><p>오픈 일정과 작업 의뢰 안내를 가장 먼저 전해드려요.</p></div>
+    <div><h2 id="subT">코다의 첫 소식을 받아보세요</h2><p>오픈 일정과 새로운 소식을 가장 먼저 전해드려요.</p></div>
     <button class="x" type="button" id="subX" aria-label="닫기">×</button>
   </div>
   <div class="dbody">
     <form id="subF" novalidate>
       <label class="fld"><span>이름</span><input id="sName" name="name" autocomplete="name" placeholder="홍길동"></label>
       <label class="fld"><span>이메일 *</span><input id="sMail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <fieldset><legend>받고 싶은 소식</legend>
-        <div class="chips">
-          <label><input type="checkbox" id="iOpen" name="topic" value="open" checked><span>오픈 소식</span></label>
-          <label><input type="checkbox" id="iJoin" name="topic" value="request"><span>작업 의뢰 안내</span></label>
-          <label><input type="checkbox" id="iNews" name="topic" value="newsletter"><span>뉴스레터</span></label>
-        </div>
-      </fieldset>
       <label class="agree"><input type="checkbox" id="sAgree" required><span>소식 발송을 위한 이름·이메일 수집 및 이용에 동의합니다. (구독 해지 시까지 보관)</span></label>
       <p class="err" id="sErr" aria-live="polite"></p>
       <button class="cta send" type="submit"><svg class="mark"><use href="#mk"/></svg>구독하기</button>
@@ -524,7 +517,7 @@ tick();setInterval(tick,1000);
 /* subscribe modal → EmailJS
    EmailJS 대시보드의 값 세 개를 넣으면 구독 신청이 메일로 옵니다.
    - serviceId: Email Services에서 연결한 메일 서비스 ID
-   - templateId: Email Templates에서 만든 템플릿 ID (변수: name, email, topics, sent_at)
+   - templateId: Email Templates에서 만든 템플릿 ID (변수: name, email, sent_at)
    - publicKey: Account > General의 Public Key (공개돼도 되는 값)
    셋 중 하나라도 비어 있으면 실제 전송 없이 미리보기 안내만 보여줍니다. */
 const EMAILJS={serviceId:'',templateId:'',publicKey:''};
@@ -547,7 +540,6 @@ form.addEventListener('submit',async e=>{
   const data={
     name:$('#sName').value.trim()||'(이름 없음)',
     email:mail.value.trim(),
-    topics:$$('[name=topic]:checked').map(i=>i.nextElementSibling.textContent).join(', ')||'(선택 없음)',
     sent_at:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})
   };
   const btn=form.querySelector('.send');
