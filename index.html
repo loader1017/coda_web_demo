@@ -469,6 +469,7 @@ const arrow=p=>{
 };
 
 /* scroll-linked */
+const touch=matchMedia('(hover: none)').matches;
 const ink=$('#ink'),bar=$('#bar'),nav=$('#nav'),co=$$('#co span');
 let spin=0,hover=false,last=0,ticking=false;
 const staff=$('#staff'),tog=$('#together'),hero=$('.poster');
@@ -483,7 +484,7 @@ const frame=()=>{
   const y=scrollY;
   bar.style.transform=`scaleX(${y/max})`;
   if(calm)return;
-  if(vis.has(hero)||hover)ink.style.setProperty('--r',`${y*.12+spin}deg`);
+  if(!touch&&(vis.has(hero)||hover))ink.style.setProperty('--r',`${y*.12+spin}deg`);
   if(vis.has(say)){
     const n=Math.round(prog(say,.9,.35)*words.length);
     if(n!==lit){words.forEach((w,i)=>{if((i<n)!==(i<lit))w.classList.toggle('lit',i<n)});lit=n}
@@ -501,6 +502,19 @@ addEventListener('load',measure);measure();
 const turn=now=>{if(!hover)return;spin+=(now-last)*360/90000;last=now;frame();requestAnimationFrame(turn)};
 ink.addEventListener('pointerenter',()=>{if(calm||hover)return;hover=true;last=performance.now();requestAnimationFrame(turn)});
 ink.addEventListener('pointerleave',()=>{hover=false});
+/* touch screens (no cursor): always turn clockwise very slowly; scrolling either way speeds it up, then it eases back */
+if(touch&&!calm){
+  let ang=0,boost=0,prevY=scrollY,prevT=performance.now();
+  const BASE=360/90000;                      /* one turn in 90s, like the 6F logo */
+  const spinLoop=now=>{
+    const dt=Math.min(64,now-prevT);prevT=now;
+    const y=scrollY,v=Math.abs(y-prevY)/Math.max(dt,1);prevY=y;
+    boost=Math.min(.18,Math.max(boost*Math.pow(.94,dt/16),v*.04)); /* deg per ms, capped */
+    if(vis.has(hero)){ang+=(BASE+boost)*dt;ink.style.setProperty('--r',`${ang}deg`)}
+    requestAnimationFrame(spinLoop);
+  };
+  requestAnimationFrame(spinLoop);
+}
 if(calm){words.forEach(w=>w.classList.add('lit'));arrow(1)}
 setTimeout(()=>{measure();frame()},60);
 
