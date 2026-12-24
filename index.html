@@ -113,7 +113,8 @@ h2{font:800 clamp(32px,4.6vw,52px)/1.18 var(--kr);letter-spacing:-.035em;margin:
 .card::after{content:"";position:absolute;inset:0;background:var(--inv-ink);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:0}
 .card>*{position:relative;z-index:1;transition:color .4s}
 @media(hover:hover){.card:hover::after{transform:none}.card:hover>*{color:var(--inv-bg)}.card:hover .n{opacity:1;transform:translateY(-6px)}}
-@media(hover:none){.card::after{display:none}}
+.card.on::after{transform:none}.card.on>*{color:var(--inv-bg)}.card.on .n{opacity:1;transform:translateY(-6px)}
+@media(hover:none){.card{cursor:pointer;-webkit-tap-highlight-color:transparent}}
 
 .marq{overflow:hidden;border-top:1px solid color-mix(in srgb,var(--inv-ink) 20%,transparent);margin-top:clamp(56px,8vw,96px);padding:18px 0 0;white-space:nowrap;display:grid;gap:12px}
 .marq .row{display:flex;width:max-content;animation:mq 60s linear infinite}
@@ -362,6 +363,13 @@ const cards=[
   ['작은 일도 끝까지','컷 하나, 사진 한 장도 꼼꼼히 다듬어 마감합니다.'],
   ['일이 경험으로','맡겨 주신 일 하나가 함께 일한 청년에게 좋은 경험이 됩니다.']
 ];
+/* touch screens: tap a card to flip it white like the desktop hover; tap again or another card to switch */
+$('#cards').addEventListener('click',e=>{
+  if(!matchMedia('(hover: none)').matches)return;
+  const c=e.target.closest('.card');if(!c)return;
+  $$('#cards .card.on').forEach(x=>{if(x!==c)x.classList.remove('on')});
+  c.classList.toggle('on');
+});
 $('#cards').innerHTML=cards.map(([h,p],i)=>`<article class="card rv" style="--d:${i*.12}s"><div class="n lat">0${i+1}</div><h3>${h}</h3><p>${p}</p></article>`).join('');
 
 const mq1=['영상 컷 편집','사진 보정','포스터 디자인','카드뉴스 제작','짧은 영상 촬영','상세페이지 디자인','굿즈 디자인','행사 사진'];
