@@ -6,6 +6,10 @@
 <title>코다 사회적협동조합</title>
 <meta name="claude:search" content="코다 사회적협동조합(coda cooperative)을 소개하는 한 페이지짜리 웹사이트입니다. 사회로 나아가기 전 청년들이 숨을 고르고 작은 일감을 완결하는 크리에이티브 공동체의 이야기를 스크롤 인터랙션과 함께 보여줍니다. 종이 질감의 흑백 포스터 스타일에 붓으로 그린 듯한 조타륜 로고, 2027년 2월 오픈 카운트다운과 소식 구독 팝업이 있습니다.">
 <meta name="description" content="코다 사회적협동조합은 청년들이 함께 일하는 작은 크리에이티브 작업실입니다. 2027년 2월 오픈.">
+<link rel="canonical" href="https://loader1017.github.io/coda_web_demo/">
+<meta property="og:site_name" content="코다 사회적협동조합">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"코다 사회적협동조합","alternateName":["사회적협동조합 코다","코다","coda cooperative"],"url":"https://loader1017.github.io/coda_web_demo/","logo":"https://loader1017.github.io/coda_web_demo/apple-touch-icon.png","address":{"@type":"PostalAddress","streetAddress":"당산로 36길 9-3","addressLocality":"영등포구","addressRegion":"서울특별시","addressCountry":"KR"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="코다 사회적협동조합">
 <meta property="og:description" content="청년들이 함께 일하는 작은 크리에이티브 작업실. 2027년 2월 오픈.">
@@ -55,11 +59,10 @@ svg.mark{fill:currentColor;display:block}
 .cue i{width:1px;height:28px;background:var(--mute);display:block;animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .title{display:flex;flex-direction:column;align-items:flex-end;padding:clamp(20px,4vw,44px) 0 0}
-.title h1{margin:0;font:800 clamp(44px,10.4vw,148px)/.92 var(--lat);letter-spacing:-.055em;text-align:right}
-.title h1 .clip>span{display:inline-block}
+.title .en{margin:0;font:800 clamp(44px,10.4vw,148px)/.92 var(--lat);letter-spacing:-.055em;text-align:right}
+.title .en .clip>span{display:inline-block}
 .title .clip{display:inline-block;overflow:hidden;padding-bottom:.08em}
-.ready .title h1 .clip>span{transform:none}
-.title p{margin:12px 4px 0;font-size:clamp(15px,1.5vw,19px);font-weight:600}
+.title h1{margin:12px 4px 0;font-size:clamp(15px,1.5vw,19px);font-weight:600;letter-spacing:0;line-height:1.5}
 
 /* sections */
 section{padding:clamp(120px,16vw,220px) 0}
@@ -106,7 +109,6 @@ h2{font:800 clamp(32px,4.6vw,52px)/1.18 var(--kr);letter-spacing:-.035em;margin:
 .inv .kick{color:color-mix(in srgb,var(--inv-ink) 60%,transparent)}
 .cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:56px;background:color-mix(in srgb,var(--inv-ink) 20%,transparent);border:2px solid transparent}
 .card{grid-column:span var(--w,2)}
-.card.wide h3{font-size:clamp(24px,2.8vw,34px)}
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-column:span 1}}
 @media(max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--inv-bg);padding:clamp(24px,3vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
@@ -222,7 +224,7 @@ footer address{font-style:normal;margin-top:2px;font-size:14px;color:var(--mute)
 .top:hover{transform:rotate(180deg)}
 .top svg{width:26px;height:26px}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.title h1 .clip>span{opacity:1;transform:none}.say .w{opacity:1}.puzzle .t{transform:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.title .en .clip>span{opacity:1;transform:none}.say .w{opacity:1}.puzzle .t{transform:none!important}}
 </style>
 </head>
 <body>
@@ -241,8 +243,8 @@ footer address{font-style:normal;margin-top:2px;font-size:14px;color:var(--mute)
       <div class="cue" aria-hidden="true"><i></i>scroll</div>
     </div>
     <div class="title">
-      <h1><span class="clip"><span>coda cooperative.</span></span></h1>
-      <p>코다 사회적협동조합</p>
+      <p class="en" aria-hidden="true"><span class="clip"><span>coda cooperative.</span></span></p>
+      <h1>코다 사회적협동조합</h1>
     </div>
   </div>
 </header>
@@ -283,7 +285,7 @@ footer address{font-style:normal;margin-top:2px;font-size:14px;color:var(--mute)
   <div class="wrap">
     <p class="kick rv">코다에 맡길 수 있는 일</p>
     <h2 class="rv" style="max-width:15em">작은 일도 끝까지 마감합니다.</h2>
-    <p class="lead rv" style="opacity:.8">코다의 청년들은 매일 한 공간에 모여 일합니다. 영상 편집, 사진 보정, 디자인 같은 작업을 맡겨 주세요.</p>
+    <p class="lead rv" style="opacity:.8">코다의 청년들은 매일 한 공간에 모여 영상 편집, 사진 보정, 디자인 같은 작업을 합니다.</p>
     <div class="cards" id="cards"></div>
   </div>
   <div class="marq" id="marq" aria-label="코다에 맡길 수 있는 작업들"></div>
@@ -365,7 +367,7 @@ const cards=[  /* [title, text, width in a 6-column row] */
   ['매일 같은 자리에서','정해진 시간에 모여 일합니다. 맡겨 주신 작업도 같은 리듬으로 이어갑니다.',4],
   ['작은 일도 끝까지','컷 하나, 사진 한 장도 꼼꼼히 다듬어 마감합니다.',2],
   ['나란히 앉아서','혼자 마감하지 않습니다. 옆자리 동료가 한 번 더 봐 줍니다.',2],
-  ['작게 시작해도 괜찮아요','큰 프로젝트가 아니어도 됩니다. 사진 몇 장, 짧은 영상 하나부터 맡겨 주세요.',4],
+  ['작은 작업부터','큰 프로젝트가 아니어도 됩니다. 사진 몇 장, 짧은 영상 하나 같은 작은 작업도 함께합니다.',4],
   ['일이 경험으로','맡겨 주신 일 하나가 함께 일한 청년에게 좋은 경험이 됩니다.',3],
   ['배운 건 다음 사람에게','먼저 해 본 사람이 다음 사람에게 알려 주며 일합니다.',3]
 ];
@@ -376,7 +378,7 @@ $('#cards').addEventListener('click',e=>{
   $$('#cards .card.on').forEach(x=>{if(x!==c)x.classList.remove('on')});
   c.classList.toggle('on');
 });
-$('#cards').innerHTML=cards.map(([h,p,w])=>`<article class="card${w>3?' wide':''}" style="--w:${w}"><h3>${h}</h3><p>${p}</p></article>`).join('');
+$('#cards').innerHTML=cards.map(([h,p,w])=>`<article class="card" style="--w:${w}"><h3>${h}</h3><p>${p}</p></article>`).join('');
 
 const mq1=['영상 컷 편집','사진 보정','포스터 디자인','카드뉴스 제작','짧은 영상 촬영','상세페이지 디자인','굿즈 디자인','행사 사진'];
 const mq2=['SNS 콘텐츠 제작','인터뷰 기록','글 작성과 교정','로고 스케치','팝업 기획','공간 스타일링','웹페이지 제작','전시 준비'];
