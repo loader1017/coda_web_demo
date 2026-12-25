@@ -521,17 +521,9 @@ const tick=()=>{
 };
 tick();setInterval(tick,1000);
 
-/* subscribe modal → EmailJS
-   EmailJS 대시보드의 값 세 개를 넣으면 구독 신청이 메일로 옵니다.
-   - serviceId: Email Services에서 연결한 메일 서비스 ID
-   - templateId: Email Templates에서 만든 템플릿 ID (변수: name, email, sent_at)
-   - publicKey: Account > General의 Public Key (공개돼도 되는 값)
-   셋 중 하나라도 비어 있으면 실제 전송 없이 미리보기 안내만 보여줍니다. */
-const EMAILJS={serviceId:'',templateId:'',publicKey:''};
-const EMAILJS_SDK='https://cdn.jsdelivr.net/npm/@emailjs/browser@5.0.3/dist/email.min.js';
-let sdk;
-const loadSdk=()=>sdk||(sdk=new Promise((ok,no)=>{const s=document.createElement('script');s.src=EMAILJS_SDK;s.onload=()=>ok(window.emailjs);s.onerror=()=>{sdk=null;no(new Error('sdk'))};document.head.appendChild(s)}));
-const ready=()=>EMAILJS.serviceId&&EMAILJS.templateId&&EMAILJS.publicKey;
+/* subscribe modal → Google Sheet
+   구독 신청은 구글 시트(Apps Script 웹 앱)에 한 줄씩 기록됩니다. 보내는 값: name, email */
+const SHEET_URL='https://script.google.com/macros/s/AKfycbwGygFn03FqTcZuwi4Uz_w_J8lBYwmKZA2ovotC_6rqwTQxQpSJHoFLkMnh8DpLCfABUA/exec';
 const dlg=$('#sub'),form=$('#subF'),err=$('#sErr');
 const openSub=()=>{form.hidden=false;$('#subOk').hidden=true;err.textContent='';dlg.showModal();setTimeout(()=>$('#sMail').focus(),50)};
 $$('[data-sub]').forEach(b=>b.addEventListener('click',openSub));
@@ -544,23 +536,15 @@ form.addEventListener('submit',async e=>{
   if(!ok){err.textContent='이메일 주소를 확인해 주세요.';mail.focus();return}
   if(!$('#sAgree').checked){err.textContent='개인정보 수집·이용에 동의해 주세요.';return}
   err.textContent='';
-  const data={
-    name:$('#sName').value.trim()||'(이름 없음)',
-    email:mail.value.trim(),
-    sent_at:new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})
-  };
   const btn=form.querySelector('.send');
-  if(ready()){
-    btn.disabled=true;btn.lastChild.textContent='보내는 중…';
-    try{
-      const ejs=await loadSdk();
-      await ejs.send(EMAILJS.serviceId,EMAILJS.templateId,data,{publicKey:EMAILJS.publicKey,limitRate:{id:'coda-subscribe',throttle:10000}});
-      $('#okMsg').textContent='오픈 소식을 메일로 보내드릴게요.';
-    }catch(x){
-      err.textContent=x&&x.status===429?'잠시 후 다시 시도해 주세요.':'전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
-      return;
-    }finally{btn.disabled=false;btn.lastChild.textContent='구독하기'}
-  }else{$('#okMsg').textContent='아직 메일 연결 전이라 실제로 전송되지는 않아요.'}
+  btn.disabled=true;btn.lastChild.textContent='보내는 중…';
+  try{
+    await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:$('#sName').value.trim(),email:mail.value.trim()})});
+    $('#okMsg').textContent='오픈 소식을 메일로 보내드릴게요.';
+  }catch(x){
+    err.textContent='전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    return;
+  }finally{btn.disabled=false;btn.lastChild.textContent='구독하기'}
   form.hidden=true;$('#subOk').hidden=false;form.reset();
 });
 if(location.hash==='#subscribe')openSub();
