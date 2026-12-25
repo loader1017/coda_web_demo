@@ -104,16 +104,19 @@ h2{font:800 clamp(32px,4.6vw,52px)/1.18 var(--kr);letter-spacing:-.035em;margin:
 /* daily */
 .inv{background:var(--inv-bg);color:var(--inv-ink)}
 .inv .kick{color:color-mix(in srgb,var(--inv-ink) 60%,transparent)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:56px;background:color-mix(in srgb,var(--inv-ink) 20%,transparent);border:2px solid transparent}
-@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--inv-bg);padding:clamp(24px,3vw,40px);min-height:300px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.card .n{font:700 clamp(56px,7vw,88px)/1 var(--lat);letter-spacing:-.06em;opacity:.18;transition:opacity .4s,transform .6s cubic-bezier(.2,.9,.2,1)}
-.card h3{font-size:clamp(21px,2.2vw,26px);line-height:1.35;letter-spacing:-.03em;margin:48px 0 10px}
-.card p{margin:0;opacity:.7;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:56px;background:color-mix(in srgb,var(--inv-ink) 20%,transparent);border:2px solid transparent}
+.card{grid-column:span var(--w,2)}
+.card.wide h3{font-size:clamp(24px,2.8vw,34px)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-column:span 1}}
+@media(max-width:620px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--inv-bg);padding:clamp(24px,3vw,40px);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;overflow:hidden}
+.card h3{font-size:clamp(21px,2.2vw,26px);line-height:1.35;letter-spacing:-.03em;margin:0}
+.card p{margin:0;opacity:.7;font-size:16px;max-width:30em}
+@media(max-width:620px){.card{min-height:0;gap:12px}}
 .card::after{content:"";position:absolute;inset:0;background:var(--inv-ink);transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:0}
 .card>*{position:relative;z-index:1;transition:color .4s}
-@media(hover:hover){.card:hover::after{transform:none}.card:hover>*{color:var(--inv-bg)}.card:hover .n{opacity:1;transform:translateY(-6px)}}
-.card.on::after{transform:none}.card.on>*{color:var(--inv-bg)}.card.on .n{opacity:1;transform:translateY(-6px)}
+@media(hover:hover){.card:hover::after{transform:none}.card:hover>*{color:var(--inv-bg)}}
+.card.on::after{transform:none}.card.on>*{color:var(--inv-bg)}
 @media(hover:none){.card{cursor:pointer;-webkit-tap-highlight-color:transparent}}
 
 .marq{overflow:hidden;border-top:1px solid color-mix(in srgb,var(--inv-ink) 20%,transparent);margin-top:clamp(56px,8vw,96px);padding:18px 0 0;white-space:nowrap;display:grid;gap:12px}
@@ -358,10 +361,13 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* content */
-const cards=[
-  ['매일 같은 자리에서','정해진 시간에 모여 일합니다. 맡겨 주신 작업도 같은 리듬으로 이어갑니다.'],
-  ['작은 일도 끝까지','컷 하나, 사진 한 장도 꼼꼼히 다듬어 마감합니다.'],
-  ['일이 경험으로','맡겨 주신 일 하나가 함께 일한 청년에게 좋은 경험이 됩니다.']
+const cards=[  /* [title, text, width in a 6-column row] */
+  ['매일 같은 자리에서','정해진 시간에 모여 일합니다. 맡겨 주신 작업도 같은 리듬으로 이어갑니다.',4],
+  ['작은 일도 끝까지','컷 하나, 사진 한 장도 꼼꼼히 다듬어 마감합니다.',2],
+  ['나란히 앉아서','혼자 마감하지 않습니다. 옆자리 동료가 한 번 더 봐 줍니다.',2],
+  ['작게 시작해도 괜찮아요','큰 프로젝트가 아니어도 됩니다. 사진 몇 장, 짧은 영상 하나부터 맡겨 주세요.',4],
+  ['일이 경험으로','맡겨 주신 일 하나가 함께 일한 청년에게 좋은 경험이 됩니다.',3],
+  ['배운 건 다음 사람에게','먼저 해 본 사람이 다음 사람에게 알려 주며 일합니다.',3]
 ];
 /* touch screens: tap a card to flip it white like the desktop hover; tap again or another card to switch */
 $('#cards').addEventListener('click',e=>{
@@ -370,7 +376,7 @@ $('#cards').addEventListener('click',e=>{
   $$('#cards .card.on').forEach(x=>{if(x!==c)x.classList.remove('on')});
   c.classList.toggle('on');
 });
-$('#cards').innerHTML=cards.map(([h,p],i)=>`<article class="card rv" style="--d:${i*.12}s"><div class="n lat">0${i+1}</div><h3>${h}</h3><p>${p}</p></article>`).join('');
+$('#cards').innerHTML=cards.map(([h,p,w])=>`<article class="card${w>3?' wide':''}" style="--w:${w}"><h3>${h}</h3><p>${p}</p></article>`).join('');
 
 const mq1=['영상 컷 편집','사진 보정','포스터 디자인','카드뉴스 제작','짧은 영상 촬영','상세페이지 디자인','굿즈 디자인','행사 사진'];
 const mq2=['SNS 콘텐츠 제작','인터뷰 기록','글 작성과 교정','로고 스케치','팝업 기획','공간 스타일링','웹페이지 제작','전시 준비'];
